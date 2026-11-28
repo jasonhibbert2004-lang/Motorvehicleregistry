@@ -1,0 +1,25 @@
+# Test requests - open this file in Visual Studio and click "Send request" above each one.
+# Run the project first (it listens on https://localhost:5002).
+
+@host = https://localhost:5002
+
+### 1. Valid insurance (by plate) -> 200, isValid: true
+GET {{host}}/api/insurance/status?plate=1234AB
+
+### 1b. Same vehicle by chassis -> 200, isValid: true
+GET {{host}}/api/insurance/status?chassis=JTDBR32E720045671
+
+### 2. Expired insurance -> 200, isValid: false
+GET {{host}}/api/insurance/status?plate=5678CD
+
+### 3. Valid insurance -> 200, isValid: true
+GET {{host}}/api/insurance/status?plate=9012%20EF
+
+### 4. Expired insurance -> 200, isValid: false
+GET {{host}}/api/insurance/status?chassis=JTDBR32E720045674
+
+### 5. No insurance record -> 404
+GET {{host}}/api/insurance/status?plate=7890JK
+
+### Nothing sent -> 400
+GET {{host}}/api/insurance/status
