@@ -1,0 +1,119 @@
+@model RenewViewModel
+@{
+    var r = Model.Registration;
+    ViewData["Title"] = $"Renew {r.PlateNumber}";
+    var failed = Model.Checks.Where(c => !c.Passed).ToList();
+}
+
+<a class="back-link" asp-action="Index">&larr; My registrations</a>
+
+<div class="renew-head">
+    <span class="plate">@r.PlateNumber</span>
+    <div>
+        <h1>Renew registration</h1>
+        <div class="muted">@r.ModelYear @r.Make @r.Model, expires @r.ExpiryDate.ToDisplay()
+            <span class="status status-@r.StatusKey ms-2">@r.StatusText</span></div>
+    </div>
+</div>
+
+@* Renewal blocked: show exactly which check failed and why *@
+@if (failed.Count > 0)
+{
+    <div class="blocked" role="alert">
+        <h2>This registration can't be renewed yet</h2>
+        <ul>
+            @foreach (var c in failed)
+            {
+                <li><strong>@c.ServiceName:</strong> @c.Message</li>
+            }
+        </ul>
+        <p class="mb-0">Bring your insurance and certificate of fitness up to date, then try again.</p>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="notice notice-warning" role="alert">@Model.ErrorMessage</div>
+}
+
+<div class="row g-5">
+    <div class="col-lg-7">
+        <div class="sheet">
+            <form asp-action="Renew" asp-route-id="@r.RegistrationId" method="post">
+                <fieldset class="periods">
+                    <legend>How long do you want to renew for?</legend>
+                    <div class="period-grid">
+                    @foreach (var months in RenewalService.AllowedPeriods)
+                    {
+                        var label = months == 12 ? "1 year" : "6 months";
+                        <label class="period" for="months-@months">
+                            <input type="radio" name="Months" id="months-@months" value="@months" checked="@(Model.Months == months)" />
+                            <span class="period-length">@label</span>
+                            <span class="period-new">New expiry <strong>@RenewalService.CalculateNewExpiry(r.ExpiryDate, months).ToDisplay()</strong></span>
+                        </label>
+                    }
+                    </div>
+                </fieldset>
+
+                <p class="muted">
+                    We'll check with the Insurance and Fitness systems that both are up to date.
+                    The new period is added to your current expiry date. Payment is handled separately.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-taj btn-lg">Check and renew</button>
+                    <a class="btn btn-link" asp-action="Index">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        @if (Model.Checks.Count > 0)
+        {
+            <div class="mt-4">
+                <h2 class="mb-2">Check results</h2>
+                <ul class="checks">
+                    @foreach (var c in Model.Checks)
+                    {
+                        <li class="@(c.Passed ? "check-pass" : "check-fail")">
+                            <span class="check-icon" aria-hidden="true">@(c.Passed ? "✓" : "✗")</span>
+                            <span><strong>@c.ServiceName</strong> @(c.Passed ? "passed" : "failed"). @c.Message</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+
+    <aside class="col-lg-5 facts">
+        <h2>Vehicle</h2>
+        <dl>
+            <dt>Registration</dt><dd>@r.RegistrationNumber</dd>
+            <dt>Plate</dt><dd>@r.PlateNumber</dd>
+            <dt>Chassis</dt><dd>@r.ChassisNumber</dd>
+            <dt>Vehicle</dt><dd>@r.ModelYear @r.Make @r.Model</dd>
+            <dt>Colour</dt><dd>@r.Colour</dd>
+        </dl>
+
+        <h2>Renewal history</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p class="muted mb-0">No online renewals yet.</p>
+        }
+        else
+        {
+            <table class="history">
+                <thead><tr><th>Renewed</th><th>Period</th><th>New expiry</th></tr></thead>
+                <tbody>
+                    @foreach (var h in Model.History)
+                    {
+                        <tr>
+                            <td>@h.RenewedOn.ToDisplay()</td>
+                            <td>@(h.PeriodMonths == 12 ? "1 year" : "6 months")</td>
+                            <td>@h.NewExpiry.ToDisplay()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </aside>
+</div>

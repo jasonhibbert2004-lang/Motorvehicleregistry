@@ -1,0 +1,48 @@
+@model List<RegistrationInfo>
+@{
+    ViewData["Title"] = "My registrations";
+}
+
+<div class="page-head">
+    <h1>My registrations</h1>
+    <a class="btn btn-outline-taj" asp-action="Link">Link a registration</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="notice mt-3">@success</div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="empty">
+        <div class="plate plate-xl" aria-hidden="true"><span class="plate-country">JAMAICA</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+        <h2 class="mb-2">No vehicles on your profile yet</h2>
+        <p class="muted mb-4">Link one using the plate and chassis number on its registration certificate.</p>
+        <a class="btn btn-taj btn-lg" asp-action="Link">Link a registration</a>
+    </div>
+}
+else
+{
+    <ul class="ledger">
+        @foreach (var r in Model)
+        {
+            <li class="ledger-row status-@r.StatusKey">
+                <div><span class="plate">@r.PlateNumber</span></div>
+                <div>
+                    <div class="vehicle-name">@r.ModelYear @r.Make @r.Model</div>
+                    <div class="vehicle-meta">@r.Colour, registration @r.RegistrationNumber</div>
+                    <div class="vehicle-meta text-break">Chassis @r.ChassisNumber</div>
+                </div>
+                <div>
+                    <div class="expiry-label">@(r.StatusKey == "expired" ? "Expired on" : "Expires on")</div>
+                    <div class="expiry-date">@r.ExpiryDate.ToDisplay()</div>
+                    <span class="status status-@r.StatusKey">@r.StatusText</span>
+                </div>
+                <div class="row-action">
+                    <a class="btn btn-taj" asp-action="Renew" asp-route-id="@r.RegistrationId">Renew @r.PlateNumber</a>
+                </div>
+            </li>
+        }
+    </ul>
+}

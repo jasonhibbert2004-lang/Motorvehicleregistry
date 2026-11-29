@@ -1,0 +1,25 @@
+# Test requests - open this file in Visual Studio and click "Send request" above each one.
+# Run the project first (it listens on https://localhost:5003).
+
+@host = https://localhost:5003
+
+### 1. Valid fitness -> 200, isValid: true
+GET {{host}}/api/fitness/status?chassis=JTDBR32E720045671
+
+### 2. Valid fitness -> 200, isValid: true
+GET {{host}}/api/fitness/status?chassis=JTDBR32E720045672
+
+### 3. Expired fitness -> 200, isValid: false
+GET {{host}}/api/fitness/status?chassis=JTDBR32E720045673
+
+### 4. Expired fitness -> 200, isValid: false
+GET {{host}}/api/fitness/status?chassis=jtdbr32e720045674
+
+### 5. Valid fitness -> 200, isValid: true
+GET {{host}}/api/fitness/status?chassis=JTDBR32E720045675
+
+### Unknown vehicle -> 404
+GET {{host}}/api/fitness/status?chassis=XXXXXXXXXXXXXXXXX
+
+### Nothing sent -> 400
+GET {{host}}/api/fitness/status

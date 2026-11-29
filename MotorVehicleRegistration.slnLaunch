@@ -1,0 +1,10 @@
+[
+  {
+    "Name": "Run all three",
+    "Projects": [
+      { "Path": "InsuranceService\\InsuranceService.csproj", "Action": "Start", "DebugTarget": "https" },
+      { "Path": "FitnessService\\FitnessService.csproj", "Action": "Start", "DebugTarget": "https" },
+      { "Path": "TajRegistration\\TajRegistration.csproj", "Action": "Start", "DebugTarget": "https" }
+    ]
+  }
+]

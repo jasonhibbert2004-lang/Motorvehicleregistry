@@ -1,0 +1,34 @@
+@model LinkViewModel
+@{
+    ViewData["Title"] = "Link a registration";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-6">
+        <h1 class="mb-2">Link a registration</h1>
+        <p class="muted mb-4">Type the plate and chassis number exactly as they appear on your registration certificate. Both have to match the same vehicle.</p>
+
+        <div class="sheet">
+            <form asp-action="Link" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="PlateNumber" class="form-label"></label>
+                    <input asp-for="PlateNumber" class="form-control input-plate" placeholder="1234 AB" autofocus />
+                    <span asp-validation-for="PlateNumber" class="field-error"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ChassisNumber" class="form-label"></label>
+                    <input asp-for="ChassisNumber" class="form-control input-chassis" placeholder="17 letters and numbers" maxlength="17" />
+                    <span asp-validation-for="ChassisNumber" class="field-error"></span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-taj">Link registration</button>
+                    <a class="btn btn-link" asp-action="Index">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

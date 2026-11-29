@@ -1,0 +1,487 @@
+/* Site-wide styles (used by every page through _Layout.cshtml).
+   Look and feel: road-signage type (Barlow, bundled locally so the site works offline)
+   and the licence plate as the main visual element. Bootstrap still handles the grid and forms. */
+
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+    --paper: #eef1ec;      /* page background: cool grey-green, like government forms */
+    --ink: #16211c;        /* text */
+    --steel: #5a6962;      /* secondary text */
+    --rule: #cfd6d0;       /* lines and borders */
+    --green: #11603f;      /* main brand colour */
+    --green-deep: #0b4a30;
+    --gold: #e9b308;       /* used sparingly: the brand mark and the "selected" state */
+    --red: #b42318;
+    --amber: #9a5b06;
+
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --text: "Barlow", "Segoe UI", Arial, sans-serif;
+
+    --bs-body-font-family: var(--text);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-border-color: var(--rule);
+    --bs-link-color-rgb: 17, 96, 63;
+    --bs-link-hover-color-rgb: 11, 74, 48;
+}
+
+body {
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+h1, h2, h3, .display-type {
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h2 { font-size: 1.5rem; }
+
+.muted { color: var(--steel); }
+
+a { color: var(--green); text-underline-offset: 0.18em; }
+a:hover { color: var(--green-deep); }
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    background: #fff;
+    border-bottom: 4px solid var(--green);
+}
+
+.site-header .navbar { padding: 0.75rem 0; }
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.brand:hover { color: var(--ink); }
+
+/* Small plate-shaped TAJ mark */
+.brand-mark {
+    background: var(--gold);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+    padding: 0.1rem 0.45rem 0.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.site-header .nav-link {
+    color: var(--ink);
+    font-weight: 500;
+    padding: 0.4rem 0.2rem !important;
+    margin-right: 1.25rem;
+    border-bottom: 2px solid transparent;
+}
+
+.site-header .nav-link:hover { color: var(--green); }
+.site-header .nav-link.active { border-bottom-color: var(--green); color: var(--green); }
+
+.user-name { color: var(--steel); font-size: 0.95rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    border-top: 1px solid var(--rule);
+    color: var(--steel);
+    font-size: 0.9rem;
+    padding: 1.25rem 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn { font-weight: 600; border-radius: 6px; }
+
+.btn-taj {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--green-deep);
+    --bs-btn-hover-border-color: var(--green-deep);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--green-deep);
+    --bs-btn-active-border-color: var(--green-deep);
+}
+
+.btn-outline-taj {
+    --bs-btn-color: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--green);
+    --bs-btn-hover-border-color: var(--green);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--green-deep);
+}
+
+.btn-link { color: var(--green); font-weight: 500; }
+
+/* ---------- Forms ---------- */
+.form-label { font-weight: 600; margin-bottom: 0.3rem; }
+
+.form-control {
+    border: 1.5px solid #b9c3bc;
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(17, 96, 63, 0.18);
+}
+
+/* Plate and chassis inputs look like what you are typing */
+.input-plate {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.input-chassis {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.input-validation-error { border-color: var(--red); }
+.validation-summary-valid { display: none; }
+.field-error { color: var(--red); font-size: 0.9rem; }
+
+/* A plain sheet of paper for forms (one level of elevation, used only where there is a form) */
+.sheet {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.75rem;
+}
+
+/* ---------- Licence plate (the main visual element) ---------- */
+.plate {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--ink);
+    padding: 0.3rem 0.8rem 0.25rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+}
+
+.plate-country {
+    font-size: 0.42em;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--green);
+    margin-bottom: 0.15em;
+}
+
+.plate-sm {
+    font-size: 1rem;
+    padding: 0.15rem 0.5rem;
+    box-shadow: none;
+    border-width: 2px;
+    border-radius: 5px;
+    vertical-align: middle;
+}
+
+.plate-xl {
+    font-size: clamp(3.25rem, 9vw, 5.5rem);
+    padding: 0.5rem 1.5rem 0.4rem;
+    border-width: 4px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 8px var(--ink), 0 18px 40px -22px rgba(22, 33, 28, 0.55);
+}
+
+/* ---------- Home ---------- */
+.hero {
+    padding: 2.5rem 0 3rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    max-width: 15ch;
+    margin-bottom: 1rem;
+}
+
+.hero p { max-width: 46ch; color: var(--steel); font-size: 1.15rem; }
+
+.hero-plate { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+/* Expiry tag that hangs under the big plate and flips to a new date */
+.expiry-tag {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    color: var(--steel);
+}
+
+.expiry-tag .old { text-decoration: line-through; text-decoration-thickness: 2px; }
+.expiry-tag .new { color: var(--green); font-weight: 700; font-size: 1.5rem; }
+
+/* The three steps really are a sequence, so they are numbered and joined by a line */
+.steps {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding-top: 3.25rem;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.2rem;
+    left: 3rem;
+    right: -1.5rem;
+    border-top: 2px dashed var(--rule);
+}
+
+.steps h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.steps p { color: var(--steel); margin: 0; max-width: 32ch; }
+
+@media (max-width: 767.98px) {
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps li { padding: 0 0 0 3.5rem; min-height: 2.4rem; }
+    .steps li:not(:last-child)::after { display: none; }
+}
+
+/* ---------- Login ---------- */
+.login-intro p { color: var(--steel); max-width: 34ch; }
+.demo-hint { font-size: 0.95rem; color: var(--steel); }
+.demo-hint code { color: var(--ink); background: #fff; border: 1px solid var(--rule); padding: 0.05rem 0.35rem; border-radius: 4px; }
+
+/* ---------- My Registrations: a ledger, one row per vehicle ---------- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+.page-head h1 { margin: 0; }
+
+.ledger { list-style: none; padding: 0; margin: 0; }
+
+.ledger-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr 11rem auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    border-left: 5px solid var(--status-colour, var(--rule));
+}
+
+.ledger-row .vehicle-name { font-weight: 600; font-size: 1.1rem; }
+.ledger-row .vehicle-meta { color: var(--steel); font-size: 0.95rem; }
+
+.expiry-label { color: var(--steel); font-size: 0.9rem; }
+.expiry-date { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; }
+
+@media (max-width: 991.98px) {
+    .ledger-row { grid-template-columns: auto 1fr; gap: 0.75rem 1.25rem; }
+    .ledger-row .row-action { grid-column: 1 / -1; }
+}
+
+/* ---------- Status (colour + words, never colour alone) ---------- */
+.status-active  { --status-colour: var(--green); }
+.status-soon    { --status-colour: var(--gold); }
+.status-expired { --status-colour: var(--red); }
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.status::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--status-colour);
+}
+
+.status-active.status  { color: var(--green); }
+.status-soon.status    { color: var(--amber); }
+.status-expired.status { color: var(--red); }
+
+/* ---------- Empty state ---------- */
+.empty {
+    text-align: center;
+    padding: 3.5rem 1rem;
+}
+
+.empty .plate { opacity: 0.35; margin-bottom: 1.5rem; }
+
+/* ---------- Renew ---------- */
+.back-link { font-weight: 500; text-decoration: none; }
+
+.renew-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0.75rem 0 2rem;
+}
+
+.renew-head h1 { margin: 0; }
+
+/* Renewal periods as two big tickets showing the new expiry date */
+.periods { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+.period-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.periods legend { font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
+
+.period {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid var(--rule);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.period input { position: absolute; opacity: 0; pointer-events: none; }
+.period-length { font-family: var(--display); font-weight: 600; font-size: 1.5rem; display: block; }
+.period-new { display: block; color: var(--steel); font-size: 0.95rem; }
+.period-new strong { color: var(--ink); }
+
+.period:has(input:checked) {
+    border-color: var(--green);
+    background: #f4faf6;
+    box-shadow: inset 0 -5px 0 var(--gold);
+}
+
+.period:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 575.98px) { .period-grid { grid-template-columns: 1fr; } }
+
+/* Blocked renewal: says which check failed and what to do */
+.blocked {
+    border-left: 5px solid var(--red);
+    background: #fdf1ef;
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.75rem;
+}
+
+.blocked h2 { font-size: 1.35rem; color: var(--red); margin-bottom: 0.4rem; }
+.blocked ul { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+
+/* Insurance / Fitness results */
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: flex; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.checks li:first-child { border-top: 0; }
+
+.check-icon {
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.check-pass .check-icon { background: var(--green); }
+.check-fail .check-icon { background: var(--red); }
+
+/* Side panel: vehicle facts and history */
+.facts h2 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+.facts dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.35rem 1rem; margin: 0 0 2rem; }
+.facts dt { color: var(--steel); font-weight: 500; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.history { width: 100%; font-size: 0.95rem; }
+.history th { color: var(--steel); font-weight: 500; border-bottom: 1px solid var(--ink); padding: 0.3rem 0; }
+.history td { border-bottom: 1px solid var(--rule); padding: 0.45rem 0; }
+
+/* ---------- Alerts ---------- */
+.notice {
+    border-left: 5px solid var(--green);
+    background: #fff;
+    padding: 0.8rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.5rem;
+}
+
+.notice-warning { border-left-color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}

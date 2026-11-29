@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<section class="hero">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <h1>Renew your vehicle registration online</h1>
+            <p class="mb-4">
+                See every vehicle on your profile, add one with its plate and chassis number,
+                and renew for 6 months or a year. Your insurance and certificate of fitness are checked for you.
+            </p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-taj btn-lg px-4" asp-controller="Registrations" asp-action="Index">Go to my registrations</a>
+            }
+            else
+            {
+                <a class="btn btn-taj btn-lg px-4" asp-controller="Account" asp-action="Login">Log in</a>
+            }
+        </div>
+        <div class="col-lg-6">
+            <div class="hero-plate" aria-hidden="true">
+                <div class="plate plate-xl"><span class="plate-country">JAMAICA</span>1234 AB</div>
+                <div class="expiry-tag">
+                    <span class="old">30 Jun 2026</span>
+                    <span class="new">30 Jun 2027</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<ol class="steps">
+    <li>
+        <h2>Find your vehicles</h2>
+        <p>Every registration on your profile, with the date it runs out.</p>
+    </li>
+    <li>
+        <h2>Link a registration</h2>
+        <p>Add a vehicle using the plate and chassis number on its certificate.</p>
+    </li>
+    <li>
+        <h2>Renew</h2>
+        <p>Choose 6 months or 1 year once insurance and fitness are up to date.</p>
+    </li>
+</ol>
