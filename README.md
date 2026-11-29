@@ -45,7 +45,7 @@ Both accounts use the password `Demo@123`.
 
 | Member | Contribution |
 | --- | --- |
-| Jason Hibbert | Insurance service; integrated version (website, Fitness service, databases, scripts) |
+| Jason Hibbert (2106326) | Insurance service; integrated version (website, Fitness service, databases, scripts) |
 | Andre Bedward (2202852) | Website branch (login, dashboard, vehicles, link) |
 | Obberlee Sutton (1903478) | Fitness service branch |
 | Trev-Ann | No contribution submitted |
