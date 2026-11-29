@@ -2,7 +2,7 @@
    Motor Vehicle Insurance System - database setup and seed script
    CIT4009 Group Project - Scenario 2 (Member 3)
 
-   What it does:
+   function:
      1. Creates the InsuranceDB database (if it doesn't exist)
      2. Drops and recreates the tables, so it is safe to run again
      3. Inserts the insurers, the 5 shared test vehicles and their policies
@@ -12,11 +12,11 @@
      > New Query > paste this file > Execute (Ctrl+Shift+E)
 
    Design (3NF):
-     Insurers  - one row per insurance company
-     Vehicles  - one row per vehicle (plate and chassis are unique)
-     Policies  - one row per policy; links a vehicle to an insurer.
-                 A vehicle can have many policies over time (history),
-                 so policy details are kept out of the Vehicles table.
+     Insurers   one row per insurance company
+     Vehicles   one row per vehicle (plate and chassis are unique)
+     Policies   one row per policy; links a vehicle to an insurer.
+                A vehicle can have many policies over time (history),
+                so policy details are kept out of the Vehicles table.
    ===================================================================== */
 
 IF DB_ID('InsuranceDB') IS NULL
