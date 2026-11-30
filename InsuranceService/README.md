@@ -61,17 +61,4 @@ public class InsuranceResult { public bool Found { get; set; } public bool? IsVa
 
 ---
 
-## How it works (for the demo)
-
-| File | What it does |
-|---|---|
-| `Database/InsuranceDB.sql` | Creates InsuranceDB: **Insurers**, **Vehicles**, **Policies** (3NF: a vehicle can have many policies over time, so policies are their own table). Safe to run again. |
-| `Controllers/InsuranceController.cs` | The web service. Cleans the input, returns 400 if nothing was sent, asks the repository for the latest policy, returns 404 if none, otherwise works out **valid = expiry date is today or later** and builds the message. Catches database errors and returns 503. |
-| `Data/InsuranceRepository.cs` | ADO.NET: `SqlConnection` + `SqlCommand` with **parameters** (prevents SQL injection) + `SqlDataReader`. `TOP 1 … ORDER BY ExpiryDate DESC` picks the most recent policy. |
-| `Data/IInsuranceRepository.cs` | Interface, so the controller doesn't depend on the database code directly. |
-| `Models/InsuranceStatusResponse.cs` | The JSON shape sent back. |
-| `Program.cs` | Starts the app: HTTPS redirect, error handler that never shows a stack trace, CORS for GET, routes. |
-| `appsettings.json` | Connection string to `(localdb)\MSSQLLocalDB`, database `InsuranceDB`. |
-| `Properties/launchSettings.json` | Runs on https://localhost:5002. |
-
 **Assumptions:** insurance is "up to date" if its expiry date is today or later. If both plate and chassis are sent, they must belong to the same vehicle.
