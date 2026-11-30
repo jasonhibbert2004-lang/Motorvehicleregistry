@@ -4,44 +4,6 @@ Web service that lets the TAJ registration site check whether a vehicle's insura
 
 ASP.NET Core Web API (.NET 10) · SQL Server LocalDB · ADO.NET · HTTPS on port **5002**
 
----
-
-## Setup (about 5 minutes)
-
-1. **Create the database.** In Visual Studio: *View > SQL Server Object Explorer* → right-click `(localdb)\MSSQLLocalDB` → *New Query* → paste `Database/InsuranceDB.sql` → *Execute* (Ctrl+Shift+E). The last result should show 4 vehicles.
-2. **Open the project.** *File > Open > Project/Solution* → `MotorVehicleRegistration.slnx` (or `InsuranceService.csproj` on its own). Visual Studio downloads the SQL Server package by itself.
-3. **Run it** (green ▶ button, `https` profile). The browser opens the result for plate 1234 AB. If asked to trust the development HTTPS certificate, click *Yes*.
-4. **Test every case.** Open `InsuranceService.http` and click *Send request* above each line.
-
----
-
-
-Plates work with or without the space ("1234AB" or "1234 AB"), and upper or lower case.
-
-| Result | HTTP code | Body |
-|---|---|---|
-| Found, valid | 200 | `{"found":true,"plateNumber":"1234 AB","chassisNumber":"JTDBR32E720045671","policyNumber":"IGI-2025-00482","insurer":"Island General Insurance","expiryDate":"2027-06-30","isValid":true,"message":"Insurance is valid until 30 Jun 2027."}` |
-| Found, expired | 200 | same fields, `"isValid":false`, `"message":"Insurance expired on 1 Aug 2025."` |
-| No record | 404 | `{"found":false,"message":"No insurance record was found for this vehicle."}` |
-| Nothing sent | 400 | `{"found":false,"message":"Provide a licence plate number or a chassis number."}` |
-| Database down | 503 | `{"found":false,"message":"The insurance service could not reach its database. Please try again later."}` |
-
-**Every response has a `message` the TAJ site can show the user directly.** Renewal should only go ahead when the status is 200 **and** `isValid` is `true`.
-
-Calling it from the TAJ site (C#):
-
-```csharp
-var http = new HttpClient();
-var response = await http.GetAsync($"https://localhost:5002/api/insurance/status?plate={Uri.EscapeDataString(plate)}");
-var result = await response.Content.ReadFromJsonAsync<InsuranceResult>();
-bool insuranceOk = response.IsSuccessStatusCode && result?.IsValid == true;
-// if (!insuranceOk) show result?.Message to the user
-// (wrap in try/catch for HttpRequestException in case the service isn't running)
-
-public class InsuranceResult { public bool Found { get; set; } public bool? IsValid { get; set; } public string? ExpiryDate { get; set; } public string Message { get; set; } = ""; }
-```
-
----
 
 ## Test vehicles
 
