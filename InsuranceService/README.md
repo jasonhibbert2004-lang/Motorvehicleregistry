@@ -15,12 +15,6 @@ ASP.NET Core Web API (.NET 10) · SQL Server LocalDB · ADO.NET · HTTPS on port
 
 ---
 
-## The service (send this to Member 2)
-
-```
-GET https://localhost:5002/api/insurance/status?plate=1234AB
-GET https://localhost:5002/api/insurance/status?chassis=JTDBR32E720045671
-```
 
 Plates work with or without the space ("1234AB" or "1234 AB"), and upper or lower case.
 
